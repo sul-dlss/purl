@@ -15,7 +15,7 @@ AllCops:
     - "node_modules/**/*"
     - "spec/spec_helper.rb"
     - "vendor/**/*"
-  TargetRubyVersion: 3.4
+  TargetRubyVersion: 4.0
 
 Rails:
   Enabled: true
