@@ -28,7 +28,7 @@ gem "view_component", '~> 4.0'
 gem 'whenever', require: false # cron jobs
 
 # DLSS and its community
-gem 'cocina_display', '~> 2'
+gem 'cocina_display', github: 'sul-dlss/cocina_display', branch: 'file-access'
 gem 'iiif-presentation', '~> 1.5'
 
 group :production do

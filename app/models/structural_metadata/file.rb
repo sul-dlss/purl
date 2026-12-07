@@ -84,11 +84,11 @@ class StructuralMetadata
     end
 
     def access
-      @access ||= FileAccess.new json['access']
+      @access ||= CocinaDisplay::Structural::FileAccess.new json['access']
     end
 
     def viewable?
-      %w[world stanford location-based].include?(access.view)
+      access.view_requirement != :unavailable
     end
 
     def role

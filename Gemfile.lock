@@ -1,3 +1,17 @@
+GIT
+  remote: https://github.com/sul-dlss/cocina_display.git
+  revision: 6dd895c377a51011fad97040a13c39db72ef49c0
+  branch: file-access
+  specs:
+    cocina_display (2.15.0)
+      activesupport (>= 7)
+      edtf (~> 3.2)
+      geo_coord (~> 0.2)
+      i18n
+      iso8601 (~> 0.13.0)
+      janeway-jsonpath (>= 0.6, < 2)
+      zeitwerk (~> 2.7)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -137,14 +151,6 @@ GEM
       regexp_parser (>= 1.5, < 3.0)
       xpath (~> 3.2)
     chronic (0.10.2)
-    cocina_display (2.15.0)
-      activesupport (>= 7)
-      edtf (~> 3.2)
-      geo_coord (~> 0.2)
-      i18n
-      iso8601 (~> 0.13.0)
-      janeway-jsonpath (>= 0.6, < 2)
-      zeitwerk (~> 2.7)
     concurrent-ruby (1.3.8)
     config (5.6.1)
       deep_merge (~> 1.2, >= 1.2.1)
@@ -507,7 +513,7 @@ DEPENDENCIES
   capistrano-rails
   capistrano-shared_configs
   capybara
-  cocina_display (~> 2)
+  cocina_display!
   config
   debug
   dlss-capistrano
@@ -584,7 +590,7 @@ CHECKSUMS
   capistrano-shared_configs (0.2.2) sha256=905d1c51f0be6efd8ddb262aea7fae32c62d947297ff6b83f5cbccac3b138b36
   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
   chronic (0.10.2) sha256=766f2fcce6ac3cc152249ed0f2b827770d3e517e2e87c5fba7ed74f4889d2dc3
-  cocina_display (2.15.0) sha256=b33e8c3f4bdc7a9ab2c1c37287c693da8b57fe5fa376d5656f57141554186040
+  cocina_display (2.15.0)
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   config (5.6.1) sha256=a9f0f0f9ffa6d12d43147a3fa1ab8486fe484c3098a350c6a2e0f32430e0d1cc
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e

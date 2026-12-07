@@ -297,10 +297,10 @@ class Iiif3PresentationManifest < IiifPresentationManifest
     img_res.width = file.width
 
     img_res.service = [iiif_image_v2_service(url)]
-    img_res.service[0]['services'] = case file.access.view
-                                     when 'stanford'
+    img_res.service[0]['services'] = case file.access.view_requirement
+                                     when :stanford_login
                                        [iiif_stacks_v1_login_service]
-                                     when 'location-based'
+                                     when :location
                                        [iiif_location_auth_service]
                                      else
                                        []
@@ -341,13 +341,13 @@ class Iiif3PresentationManifest < IiifPresentationManifest
       'errorHeading' => { 'en' => ['No access'] },
       'errorNote' => { 'en' => ['You do not have permission to access this resource'] }
     ).tap do |probe_service|
-      probe_service.service = case file.access.view
-                              when 'world'
+      probe_service.service = case file.access.view_requirement
+                              when :none
                                 # We only need this because a probe service MUST have one or more access services and
                                 # we want to run the probe service so that it can redirect to the streaming server.
                                 # See https://iiif.io/api/auth/2.0/#probe-service-description
                                 [iiif_v2_access_service_external_public]
-                              when 'location-based'
+                              when :location
                                 [iiif_v2_location_restricted]
                               else
                                 [iiif_v2_access_service_active]

@@ -46,8 +46,7 @@ module Metadata
 
     def render_video_metadata?
       # Only return video metadata if world-downloadable.
-      video = JsonPath.new("$.structural.contains[?(@['type'] == 'https://cocina.sul.stanford.edu/models/resources/video')]").on(@cocina_json)
-      video.any? && object_access? && video_access?
+      video_file.present? && object_access? && video_access?
     end
 
     def format_specific_fields
@@ -73,18 +72,18 @@ module Metadata
     end
 
     def object_access?
-      # true if access.download = "world"
-      return true if JsonPath.new("$.access[?(@['download'] == 'world')]").first(@cocina_json)
-
-      false
+      cocina_display.world_downloadable?
     end
 
     def video_access?
-      video = JsonPath.new("$.structural.contains[*][?(@['type'] == 'https://cocina.sul.stanford.edu/models/resources/video')]").on(@cocina_json)
-      # need to find the file that is the one for the video (based on mime-type). Then get the access and download rights for that.
-      file_access = JsonPath.new('$[*].structural.contains[*][?(@.hasMimeType =~ /video/)].access.download').first(video)
+      video_file.access.downloadable_by?(CocinaDisplay::Viewer.anonymous)
+    end
 
-      file_access == 'world'
+    # The first video file in a video fileset
+    def video_file
+      @video_file ||= cocina_display.filesets.select { |fileset| fileset.type == 'video' }
+                                    .flat_map(&:files)
+                                    .find { |file| file.mime_type&.include?('video') }
     end
 
     def creators
