@@ -69,7 +69,7 @@ module Metadata
       # description.note where type=summary or type=abstract, concatenating with \n if multiple
       # required for Datasets
       notes = cocina_display.abstract_display_data.flat_map(&:values) + cocina_display.general_note_display_data.flat_map(&:values)
-      notes.join('\n') unless notes.empty?
+      notes.join("\n") unless notes.empty?
     end
 
     def object_access?
