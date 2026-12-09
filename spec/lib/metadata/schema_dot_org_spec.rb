@@ -197,6 +197,22 @@ RSpec.describe Metadata::SchemaDotOrg do
     end
   end
 
+  context 'with multiple description notes' do
+    let(:cocina_json) do
+      {
+        'description' => {
+          'note' => [{ 'type' => 'abstract', 'value' => 'About this dataset' },
+                     { 'type' => 'summary', 'value' => 'More about this dataset' }],
+          'form' => [{ 'value' => 'dataset', 'type' => 'genre' }]
+        }
+      }
+    end
+
+    it 'separates the notes with a newline' do
+      expect(schema_dot_org[:description]).to eq("About this dataset\nMore about this dataset")
+    end
+  end
+
   context 'with no abstract or summary note' do
     let(:cocina_json) do
       {
