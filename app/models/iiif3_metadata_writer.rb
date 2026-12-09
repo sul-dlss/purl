@@ -70,7 +70,7 @@ class Iiif3MetadataWriter
   end
 
   def types
-    [iiif_key_value('Type', cocina_display.genres.presence || resource_types)]
+    [iiif_key_value('Type', cocina_display.genres.presence || cocina_display.resource_type_values)]
   end
 
   def format
@@ -81,10 +81,6 @@ class Iiif3MetadataWriter
   def language
     vals = cocina_display.languages.map(&:to_s)
     vals.present? ? [iiif_key_value('Language', vals)] : []
-  end
-
-  def resource_types
-    cocina_display.send(:resource_type_values)
   end
 
   def notes
