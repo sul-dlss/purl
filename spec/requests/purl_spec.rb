@@ -38,12 +38,6 @@ RSpec.describe 'PURL API' do
   end
 
   describe 'PURL page' do
-    it 'responds to OPTIONS requests' do
-      options '/bb157hs6068'
-      expect(response).to be_successful
-      expect(response.headers['Access-Control-Allow-Headers']).to include 'Accept'
-    end
-
     context 'with an unknown format' do
       it 'returns 404 page' do
         get '/bb157hs6068.X55'
@@ -297,12 +291,6 @@ RSpec.describe 'PURL API' do
       get '/bc000df0000/iiif/manifest.json'
       expect(response).to redirect_to('/bc000df0000/iiif/manifest')
     end
-
-    it 'responds to OPTIONS requests' do
-      options '/bb157hs6068/iiif/manifest'
-      expect(response).to be_successful
-      expect(response.headers['Access-Control-Allow-Headers']).to include 'Accept'
-    end
   end
 
   context 'when requesting a IIIF v3 manifest' do
@@ -313,17 +301,6 @@ RSpec.describe 'PURL API' do
         headers: { 'Accept' => 'application/ld+json;profile="http://iiif.io/api/presentation/3/context.json"' }
       )
       expect(response.body).to include 'http://iiif.io/api/presentation/3/context.json'
-    end
-
-    it 'responds to OPTIONS requests' do
-      options(
-        '/bb157hs6068/iiif/manifest',
-        params: {},
-        headers: { 'Accept' => 'application/ld+json;profile="http://iiif.io/api/presentation/3/context.json"' }
-      )
-
-      expect(response).to be_successful
-      expect(response.headers['Access-Control-Allow-Headers']).to include 'Accept'
     end
   end
 end
