@@ -78,14 +78,6 @@ Rails.application.routes.draw do
       post 'preview'
     end
   end
-
-  options '/:id', to: 'purl#options'
-
-  scope constraints: AcceptHeaderConstraint.new do
-    options '/:id/*whatever', to: 'iiif#options', defaults: { iiif_version: 'v3' }
-  end
-
-  options '/:id/*whatever', to: 'iiif#options'
 end
 
 Rails.application.routes.named_routes.path_helpers_module.module_eval do

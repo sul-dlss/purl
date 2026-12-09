@@ -1,19 +1,10 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  protect_from_forgery with: :exception, except: [:options]
+  protect_from_forgery with: :exception
 
   rescue_from Purl::DruidNotValid, with: :invalid_druid
   rescue_from PurlVersion::ObjectNotReady, with: :object_not_ready
-
-  def options
-    response.headers['Access-Control-Allow-Origin'] = '*'
-    response.headers['Access-Control-Allow-Methods'] = 'GET, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Accept'
-    response.headers['Access-Control-Max-Age'] = 1.day.to_i
-
-    head :ok
-  end
 
   private
 
