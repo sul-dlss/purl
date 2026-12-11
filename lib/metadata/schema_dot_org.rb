@@ -13,7 +13,7 @@ module Metadata
     end
 
     def initialize(cocina_display, thumbnail: nil)
-      @cocina_json = cocina_display.cocina_doc
+      @cocina_json = cocina_display.cocina
       @cocina_display = cocina_display
       @thumbnail = thumbnail
     end
