@@ -42,8 +42,7 @@ class IiifPresentationManifest
   # @return [Array<StructuralMetadata::File>] or []
   def ocr_files
     @ocr_files ||= local_files.select do |file|
-      download_access = file.access.download
-      file.role == 'transcription' && download_access == 'world'
+      file.role == 'transcription' && file.access.downloadable_by?(CocinaDisplay::Viewer.anonymous)
     end
   end
 
@@ -58,7 +57,7 @@ class IiifPresentationManifest
 
   # @param [StructuralMetadata::File]
   def downloadable_file?(file)
-    %w[world stanford].include? file.access.download
+    file.access.downloadable_by?(CocinaDisplay::Viewer.stanford)
   end
 
   # rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
@@ -213,11 +212,11 @@ class IiifPresentationManifest
 
     img_res.service = iiif_service(url)
 
-    img_res.service['service'] = case file.access.view
-                                 when 'stanford'
-                                   img_res.service['service'] = [iiif_stacks_login_service]
-                                 when 'location-based'
-                                   img_res.service['service'] = [iiif_location_auth_service]
+    img_res.service['service'] = case file.access.view_requirement
+                                 when :stanford_login
+                                   [iiif_stacks_login_service]
+                                 when :location
+                                   [iiif_location_auth_service]
                                  else
                                    []
                                  end
