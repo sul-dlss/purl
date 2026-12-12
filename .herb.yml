@@ -11,7 +11,8 @@
 # GitHub Repo: https://github.com/marcoroth/herb
 #
 
-version: 0.9.6
+version: 0.11.3
+framework: actionview
 
 # files:
 #   # Additional patterns beyond the defaults (**.html, **.rhtml, **.html.erb, etc.)
