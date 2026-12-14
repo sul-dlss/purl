@@ -11,12 +11,9 @@ class PurlController < ApplicationController
 
   FrontPageItem = Data.define(:purl, :title)
   # Landing page for purl.
-  # Shows a list of selected druids.
+  # Shows a list of selected druids, unless disabled (e.g. on stage, where those druids don't exist).
   def index
-    @front_page_items = Settings.landing_page_druids.map do |druid|
-      purl = Purl.find(druid)
-      FrontPageItem.new(purl: purl, title: purl.version(:head).display_title)
-    end
+    @front_page_items = Settings.landing_page_show_items ? front_page_items : []
   end
 
   # entry point into the application
@@ -84,6 +81,13 @@ class PurlController < ApplicationController
   end
 
   private
+
+  def front_page_items
+    Settings.landing_page_druids.map do |druid|
+      purl = Purl.find(druid)
+      FrontPageItem.new(purl: purl, title: purl.version(:head).display_title)
+    end
+  end
 
   # validate that the id is of the proper format
   def load_purl

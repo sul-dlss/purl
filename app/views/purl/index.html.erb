@@ -23,13 +23,15 @@
   </div>
 </div>
 
-<div class="row">
-  <div class="col-md-12">
-    <h3>Featured Items</h3>
-    <ul>
-      <% @front_page_items.each do |item| %>
-        <li><%= link_to item.title, item.purl, class: 'su-underline' %></li>
-      <% end %>
-    </ul>
+<% if @front_page_items.any? %>
+  <div class="row">
+    <div class="col-md-12">
+      <h3>Featured Items</h3>
+      <ul>
+        <% @front_page_items.each do |item| %>
+          <li><%= link_to item.title, item.purl, class: 'su-underline' %></li>
+        <% end %>
+      </ul>
+    </div>
   </div>
-</div>
+<% end %>
