@@ -313,7 +313,7 @@ RSpec.describe Iiif3PresentationManifest do
           canvas = json['items'].first
 
           expect(canvas['id']).to eq 'https://purl.stanford.edu/wm135gp2721/iiif/canvas/cocina-fileSet-wm135gp2721-27313eb4-fb71-423d-9a82-05964f68d39f'
-          expect(canvas['label']['en']).to eq ['image']
+          expect(canvas['label']['en']).to eq ['DTU_dropbox/DTU_1978.zip']
           expect(canvas['type']).to eq 'Canvas'
         end
       end

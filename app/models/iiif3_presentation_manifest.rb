@@ -154,7 +154,7 @@ class Iiif3PresentationManifest < IiifPresentationManifest
     canv = IIIF::V3::Presentation::Canvas.new
     canv['id'] = canvas_url(resource_id: file.fileset_id)
     canv.label = {
-      'en' => [file.fileset_label.presence || 'image']
+      'en' => [file.fileset_label.presence || file.filename]
     }
     canv.rendering = []
 
@@ -193,7 +193,7 @@ class Iiif3PresentationManifest < IiifPresentationManifest
 
     thumbnail_canvas = IIIF::V3::Presentation::Canvas.new
     thumbnail_canvas['id'] = canvas_url(resource_id: thumbnail_image.filename)
-    thumbnail_canvas.label = { 'en' => [thumbnail_image.label.presence || 'image'] }
+    thumbnail_canvas.label = { 'en' => [thumbnail_image.label.presence || thumbnail_image.filename] }
 
     if thumbnail_image.image_file?
       thumbnail_canvas.height = thumbnail_image.height
