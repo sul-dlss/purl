@@ -36,7 +36,7 @@ class PurlController < ApplicationController
       end
 
       format.mods do
-        render xml: @version.public_xml.mods.to_xml
+        render xml: @version.mods.to_xml
       end
 
       format.meta_json do

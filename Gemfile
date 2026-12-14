@@ -44,6 +44,7 @@ end
 group :development, :test do
   gem "bundler-audit"
   gem 'capybara' # for feature/integration tests
+  gem 'equivalent-xml'
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug"
 
