@@ -131,7 +131,7 @@ RSpec.describe PurlVersion do
     let(:druid) { 'bb737zp0787' }
 
     before do
-      allow(resource_retriever).to receive_messages(cocina_body:, public_xml_body: xml)
+      allow(resource_retriever).to receive(:cocina_body).and_return(cocina_body)
     end
 
     context 'when a thumbnail is present' do
@@ -189,51 +189,12 @@ RSpec.describe PurlVersion do
         COCINA
       end
 
-      let(:xml) do
-        <<~XML
-          <?xml version="1.0" encoding="UTF-8"?>
-          <publicObject>
-            <contentMetadata type="book" objectId="druid:bb737zp0787">
-            <resource id="cocina-fileSet-bb737zp0787-bb737zp0787_1" sequence="1" type="page">
-              <label>Page 1</label>
-              <file id="bb737zp0787_00_0002.jp2" mimetype="image/jp2" size="493809" publish="yes" shelve="yes" preserve="no">
-                <checksum type="sha1">a3168aa033d335294298a21f8b1b1063e8a40867</checksum>
-                <checksum type="md5">e4f2099fd55d7be19906872e2ae015bd</checksum>
-                <imageData height="1901" width="1361"/>
-              </file>
-            </resource>
-            </contentMetadata>
-            <rightsMetadata>
-              <access type="discover">
-                <machine>
-                  <world/>
-                </machine>
-              </access>
-              <access type="read">
-                <machine>
-                  <world/>
-                </machine>
-              </access>
-            </rightsMetadata>
-          </publicObject>
-        XML
-      end
-
       it 'is the representative thumbnail for the object' do
         expect(thumbnail).to eq 'https://stacks.stanford.edu/image/iiif/bb737zp0787%2Fbb737zp0787_00_0002/full/!400,400/0/default.jpg'
       end
     end
 
     context 'when no thumbnail is present' do
-      let(:xml) do
-        <<~XML
-          <?xml version="1.0" encoding="UTF-8"?>
-          <publicObject>
-            <contentMetadata type="book">
-            </contentMetadata>
-          </publicObject>
-        XML
-      end
       let(:cocina_body) do
         '{}'
       end

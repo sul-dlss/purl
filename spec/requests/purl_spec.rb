@@ -82,7 +82,7 @@ RSpec.describe 'PURL API' do
                           resource_retriever:)
         end
         let(:resource_retriever) do
-          instance_double(VersionedResourceRetriever, public_xml_body: '<xml></xml>', cocina_body:)
+          instance_double(VersionedResourceRetriever, cocina_body:)
         end
         let(:cocina_body) do
           '{"cocinaVersion": "0.100.text", "version": 5,"type": "https://cocina.sul.stanford.edu/models/image", "structural": {}}'
@@ -113,63 +113,6 @@ RSpec.describe 'PURL API' do
         get '/fb123cd4567.mods'
         expect(response).to have_http_status(:not_found)
         expect(response.body).to include 'The item you requested is not available.'
-      end
-    end
-
-    context 'with XML' do
-      context 'when a version is not provided' do
-        it 'returns the public XML' do
-          get '/bb157hs6068.xml'
-          expect(response).to be_successful
-          xml = Nokogiri::XML(response.body)
-          expect(xml.search('//objectLabel').first.text).to start_with 'NOUVELLE CARTE DE LA SPHERE'
-        end
-
-        it 'returns 404 with unavailable message when no public_xml' do
-          get '/fb123cd4567.xml'
-          expect(response).to have_http_status(:not_found)
-          expect(response.body).to include 'The item you requested is not available.'
-        end
-      end
-
-      context 'when a valid version is provided' do
-        it 'returns the public XML for the requested version' do
-          get '/zb733jx3137/version/4.xml'
-          expect(response).to be_successful
-        end
-      end
-
-      context 'when a missing version is provided' do
-        it 'returns an HTTP 404 response' do
-          get '/zb733jx3137/version/45.xml'
-          expect(response).to have_http_status(:not_found)
-        end
-      end
-
-      context 'when a withdrawn version is provided' do
-        let(:version) do
-          PurlVersion.new(id: 'bw368gx2874',
-                          version_id: 3,
-                          head: false,
-                          updated_at: 1.day.ago,
-                          state: 'withdrawn',
-                          resource_retriever:)
-        end
-        let(:resource_retriever) do
-          instance_double(VersionedResourceRetriever, public_xml_body: '<xml></xml>', cocina_body:)
-        end
-        let(:cocina_body) do
-          '{"cocinaVersion": "0.100.text", "version": 5,"type": "https://cocina.sul.stanford.edu/models/image", "structural": {}}'
-        end
-
-        before do
-          allow(Purl).to receive(:find).and_return(instance_double(Purl, version:))
-        end
-
-        it 'returns the public XML for the requested version' do
-          get '/bw368gx2874/version/3.xml'
-          expect(response).to be_successful
-        end
       end
     end
 
@@ -217,7 +160,7 @@ RSpec.describe 'PURL API' do
                           resource_retriever:)
         end
         let(:resource_retriever) do
-          instance_double(VersionedResourceRetriever, public_xml_body: '<xml></xml>', cocina_body:)
+          instance_double(VersionedResourceRetriever, cocina_body:)
         end
 
         let(:cocina_body) do

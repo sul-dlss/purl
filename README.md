@@ -41,7 +41,7 @@ bin/rails runner 'FixtureLoader.load("bn208cc3480", machine: "purl-fetcher-stage
 Or you can do this manually:
 
 1. Create a local "stacks" folder in the root of the PURL rails app on your laptop.
-2. Create druid tree folders (e.g. `stacks/xk/755/gc/8675`, just like they would be on stacks) and put `cocina` and `public` XML files there.  You can get examples from the `spec/fixtures/stacks` or production Stacks. Note that the `stacks` folder is already in `.gitignore` so any content copied there will not be added to git. An easy solution would be to run `ln -s spec/fixtures/stacks .`.
+2. Create druid tree folders (e.g. `stacks/xk/755/gc/8675`, just like they would be on stacks) and put `cocina` JSON files there.  You can get examples from the `spec/fixtures/stacks` or production Stacks. Note that the `stacks` folder is already in `.gitignore` so any content copied there will not be added to git. An easy solution would be to run `ln -s spec/fixtures/stacks .`.
 3. Create a `config/settings.local.yml` file (if you don't have one already) and add the following:
 
 ```
@@ -95,7 +95,7 @@ Then run tests to see if anything needs to be updated.  Commit the changes to th
 Deployment is handled automatically via Jenkins when a release is published to GitHub.
 
 ## Data
-Data is stored in a pair-tree structure starting at `/stacks`.  In each pair-tree is a file called `cocina.json` which is the public representation of the current version of the object.  There is also a `meta.json` file that holds information about where this object is released to.  The `meta.json` is not versionable data.  Additionally there is an XML file called `public` which has a representation of the object that was derived from `cocina.json`.
+Data is stored in a pair-tree structure starting at `/stacks`.  In each pair-tree is a file called `cocina.json` which is the public representation of the current version of the object.  There is also a `meta.json` file that holds information about where this object is released to.  The `meta.json` is not versionable data.
 
 ## Search engine indexing
 

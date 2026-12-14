@@ -28,12 +28,8 @@ class PurlController < ApplicationController
     maybe_add_flash_message!
 
     # render the landing page based on the format
-    respond_to do |format| # rubocop:disable Metrics/BlockLength
+    respond_to do |format|
       format.html
-
-      format.xml do
-        render xml: @version.public_xml_body
-      end
 
       format.mods do
         render xml: @version.mods.to_xml
