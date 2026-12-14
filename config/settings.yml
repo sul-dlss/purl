@@ -38,6 +38,8 @@ searchworks:
 earthworks:
   view_template_url: "https://earthworks.stanford.edu/catalog/stanford-%{druid}"
 
+# Set to false where the landing_page_druids don't exist (e.g. stage)
+landing_page_show_items: true
 landing_page_druids:
   - bb112zx3193
   - py305sy7961

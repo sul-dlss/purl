@@ -16,6 +16,18 @@ RSpec.describe 'PURL API' do
       end
     end
 
+    context 'when landing page items are disabled' do
+      before do
+        allow(Settings).to receive(:landing_page_show_items).and_return(false)
+      end
+
+      it 'does not show featured items' do
+        get '/'
+        expect(response).to have_http_status(:ok)
+        expect(response.body).not_to include 'Featured Items'
+      end
+    end
+
     context 'when an unknown format is requested' do
       it 'returns 404 page' do
         get '/?format=xml'
