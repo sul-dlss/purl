@@ -415,11 +415,14 @@ class Iiif3PresentationManifest < IiifPresentationManifest
 
   # The user will be required to visit the user interface of an external authentication system.
   # https://iiif.io/api/auth/2.0/#active-interaction-pattern
+  # accessType is a non-standard extension so clients (e.g. sul-embed) can tell this apart from the
+  # location-restricted service, which has the same profile and id.
   def iiif_v2_access_service_active
     IIIF::V3::Presentation::Service.new(
       'id' => "#{Settings.stacks.url}/auth/iiif",
       'type' => 'AuthAccessService2',
       'profile' => 'active',
+      'accessType' => 'stanford',
       'label' => { 'en' => ['Stanford users: log in to access all available features'] },
       'confirmLabel' => { 'en' => ['Log in'] }
     ).tap do |service|
@@ -427,11 +430,13 @@ class Iiif3PresentationManifest < IiifPresentationManifest
     end
   end
 
+  # accessType is a non-standard extension; see iiif_v2_access_service_active
   def iiif_v2_location_restricted
     IIIF::V3::Presentation::Service.new(
       'id' => "#{Settings.stacks.url}/auth/iiif",
       'type' => 'AuthAccessService2',
       'profile' => 'active',
+      'accessType' => 'location-based',
       'label' => { 'en' => ['Restricted content cannot be accessed from your location'] },
       'confirmLabel' => { 'en' => ['Restricted content cannot be accessed from your location'] }
     ).tap do |service|

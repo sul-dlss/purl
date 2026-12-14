@@ -354,6 +354,7 @@ RSpec.describe Iiif3PresentationManifest do
                       [{ 'id' => 'https://stacks.stanford.edu/auth/iiif',
                          'type' => 'AuthAccessService2',
                          'profile' => 'active',
+                         'accessType' => 'stanford',
                          'label' => { 'en' => ['Stanford users: log in to access all available features'] },
                          'confirmLabel' => { 'en' => ['Log in'] },
                          'service' =>
@@ -400,6 +401,7 @@ RSpec.describe Iiif3PresentationManifest do
                              { 'en' =>
                              ['Stanford users: log in to access all available features'] },
                          'profile' => 'active',
+                         'accessType' => 'stanford',
                          'service' => [
                            { 'id' => 'https://stacks.stanford.edu/iiif/auth/v2/token',
                              'type' => 'AuthAccessTokenService2',
@@ -485,6 +487,7 @@ RSpec.describe Iiif3PresentationManifest do
         it 'generates a IIIF v3 manifest that includes location authentication information' do
           external_interaction_service = json['items'].first['items'].first['items'].first['body']['service'].first['service'].first
           expect(external_interaction_service['profile']).to eq 'active'
+          expect(external_interaction_service['accessType']).to eq 'location-based'
           expect(external_interaction_service['label']['en'].first).to eq 'Restricted content cannot be accessed from your location'
           expect(external_interaction_service['service'].first['id']).to eq "#{Settings.stacks.url}/iiif/auth/v2/token"
           expect(external_interaction_service['service'].first['type']).to eq 'AuthAccessTokenService2'
