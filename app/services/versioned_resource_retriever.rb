@@ -6,10 +6,6 @@ class VersionedResourceRetriever < ResourceRetriever
     @version_id = version_id
   end
 
-  def public_xml_body
-    @public_xml_body ||= open("public.#{version_id}.xml")
-  end
-
   def cocina_body
     @cocina_body ||= open("cocina.#{version_id}.json")
   end

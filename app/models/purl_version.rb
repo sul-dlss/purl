@@ -156,7 +156,7 @@ class PurlVersion # rubocop:disable Metrics/ClassLength
     end
   end
 
-  delegate :public_xml_body, :cocina_body, to: :resource_retriever
+  delegate :cocina_body, to: :resource_retriever
 
   def cocina
     @cocina ||= JSON.parse(cocina_body)
