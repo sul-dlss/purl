@@ -39,15 +39,15 @@ class PurlVersion # rubocop:disable Metrics/ClassLength
     cocina_body.present?
   end
 
-  def public_xml
-    @public_xml ||= PublicXml.new(public_xml_body)
+  def mods
+    @mods ||= PublicModsService.generate(self)
   end
 
   # @return [Array<Array>] a list of PURL resources, PurlVersion tuples of the collections this item is a member of
   def containing_purl_collections
     @containing_purl_collections ||= containing_collections.filter_map do |id|
       resource = Purl.find(id)
-      return nil unless resource.version(:head).ready?
+      next unless resource.version(:head).ready?
 
       [resource, resource.version(:head)]
     rescue ResourceRetriever::ResourceNotFound
