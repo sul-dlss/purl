@@ -109,6 +109,7 @@ RSpec.describe Iiif3PresentationManifest do
         rendering = json['rendering']
         expect(rendering.length).to eq 2
         expect(rendering.pluck('id')).to eq ['https://stacks.stanford.edu/file/qf378nj5000/qf378nj5000_script.txt', 'https://stacks.stanford.edu/file/qf378nj5000/qf378nj5000_spa_script.txt']
+        expect(rendering.pluck('label')).to eq [{ 'en' => ['Download Transcript (English)'] }, { 'en' => ['Download Transcript (Spanish)'] }]
 
         canvas = json['items'].first
         media = canvas['items'].first['items'].first
@@ -174,6 +175,7 @@ RSpec.describe Iiif3PresentationManifest do
       it 'publishes IIIF manifests for' do
         expect(json['rendering'].length).to eq 1
         expect(json['rendering'].first['id']).to eq 'https://stacks.stanford.edu/file/zf119tw4418/zf119tw4418_31_0000.pdf'
+        expect(json['rendering'].first['label']['en']).to eq ['Download Full PDF']
 
         canvas = json['items'].first
         expect(canvas['items'].length).to eq 1
