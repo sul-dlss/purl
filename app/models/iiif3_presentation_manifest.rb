@@ -228,7 +228,8 @@ class Iiif3PresentationManifest < IiifPresentationManifest
 
   def image_rendering_for_fileset(fileset)
     fileset.files.map do |file|
-      binary_resource(file).to_ordered_hash
+      label = file.fileset_label.present? ? "Download #{file.fileset_label}" : file.filename
+      binary_resource(file, label:).to_ordered_hash
     end
   end
 
