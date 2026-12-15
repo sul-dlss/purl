@@ -24,10 +24,10 @@ set :log_level, :info
 # set :pty, true
 
 # Default value for :linked_files is []
-set :linked_files, %w(config/secrets.yml config/honeybadger.yml config/newrelic.yml)
+set :linked_files, %w(config/newrelic.yml)
 
 # Default value for linked_dirs is []
-set :linked_dirs, %w(config/settings log tmp/pids tmp/cache tmp/sockets vendor/bundle public/system)
+set :linked_dirs, %w(log tmp/pids tmp/cache tmp/sockets vendor/bundle public/system)
 
 # Default value for default_env is {}
 # set :default_env, { path: "/opt/ruby/bin:$PATH" }
@@ -40,6 +40,3 @@ set :honeybadger_env, fetch(:stage)
 
 # See https://github.com/capistrano/bundler/pull/137
 set :bundle_version, 4
-
-# update shared_configs before restarting app
-before 'deploy:restart', 'shared_configs:update'
