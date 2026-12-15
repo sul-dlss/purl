@@ -28,7 +28,6 @@ require 'capistrano/bundler'
 require 'capistrano/rails/assets'
 require 'capistrano/passenger'
 require 'capistrano/honeybadger'
-require 'capistrano/shared_configs'
 require 'dlss/capistrano'
 require 'whenever/capistrano'
 
