@@ -18,12 +18,12 @@ class MetricsService
   def get_json(url)
     response = connection.get(url)
     response.body.empty? ? nil : JSON.parse(response.body)
-  rescue Faraday::ConnectionFailed => e
+  rescue Faraday::ConnectionFailed, Faraday::TimeoutError => e
     Rails.logger.error("Error querying metrics: #{e}")
     nil
   end
 
   def connection
-    @connection ||= Faraday.new(base_url)
+    @connection ||= Faraday.new(base_url, request: { open_timeout: 2, timeout: 5 })
   end
 end
