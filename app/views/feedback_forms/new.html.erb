@@ -1,49 +1,12 @@
-<turbo-frame id="feedback-form-frame">
+<% if turbo_frame_request? %>
+  <turbo-frame id="feedback-form-frame">
+    <%= render FeedbackFormComponent.new(reporting_from: request.referer, modal: true) %>
+  </turbo-frame>
+<% else %>
   <div class="row justify-content-md-center">
-    <div class="col-sm-6 my-3">
-      <%= form_tag feedback_form_path, method: :post, class:"form-horizontal feedback-form", role:"form", data: { turbo: false, controller: 'feedback recaptcha', feedback_target: 'form', action: 'submit->recaptcha#refresh' } do %>
-        <div class="row">
-          <div class="col-sm-12 px-4 mb-2">
-            <div class="alert alert-info" role="alert">
-              Reporting from: <span class="reporting-from-field"><%= request.referer %></span>
-              <%= hidden_field_tag :url, request.referer, class:"reporting-from-field" %>
-            </div>
-          </div>
-        </div>
-        <%= hidden_field_tag :user_agent %>
-        <%= hidden_field_tag :viewport %>
-        <div class="mx-3">
-          <div class="form-group row mb-3">
-            <%= label_tag(:message, 'Message', class: "col-sm-3 col-form-label text-end") %>
-            <div class="col-sm-9">
-              <%= text_area_tag :message, "", rows:"5", class:"form-control", required: true %>
-            </div>
-          </div>
-          <div class="form-group row mb-3">
-            <%= label_tag(:name, 'Your name', class: "col-sm-3 col-form-label text-end") %>
-            <div class="col-sm-9">
-              <%= text_field_tag :name, "", class:"form-control", required: true %>
-            </div>
-          </div>
-          <div class="form-group row mb-3">
-            <%= label_tag(:to, 'Your email', class: "col-sm-3 col-form-label text-end") %>
-            <div class="col-sm-9">
-              <%= email_field_tag :to, "", class:"form-control", required: true %>
-            </div>
-          </div>
-          <div class="form-group row mb-3">
-            <div class="offset-sm-3 col-sm-9">
-              <%= render RecaptchaComponent.new(action: 'feedback') %>
-            </div>
-          </div>
-          <div class="form-group row">
-            <div class="offset-sm-3 col-sm-9">
-              <button type="submit" class="btn btn-primary">Send</button>
-              <%= button_tag "Cancel", type: 'button', class: 'btn btn-link', data: { bs_toggle: 'collapse', bs_target: '#feedback-form' }, aria: { expanded: false, controls: 'feedback-form' } %>
-            </div>
-          </div>
-        </div>
-      <% end %>
+    <div class="col-md-8 my-3">
+      <h1>Contact us</h1>
+      <%= render FeedbackFormComponent.new(reporting_from: request.referer, modal: false) %>
     </div>
   </div>
-</turbo-frame>
+<% end %>

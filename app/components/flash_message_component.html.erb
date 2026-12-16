@@ -1,4 +1,17 @@
-<% each_type do |value, alert_class| %>
+<% if success %>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body bg-stanford-digital-green text-white">
+        <div class="d-flex">
+          <div class="bi bi-check-circle-fill fs-3 me-3 align-self-center d-flex justify-content-center"></div>
+          <div class="align-self-center"><%= success %></div>
+          <button type="button" class="btn-close btn-close-white ms-auto me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+<% each_alert do |value, alert_class| %>
   <div role="alert" class="alert <%= alert_class %> d-flex shadow-sm align-items-center alert-dismissible mt-3">
     <div class="bi bi-exclamation-triangle-fill fs-3 me-3 align-self-center d-flex justify-content-center"></div>
     <div class="text-body">

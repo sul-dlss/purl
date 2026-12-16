@@ -85,13 +85,27 @@ RSpec.describe 'Displaying the PURL page' do
       expect(page).to have_text 'The item you requested is not available.'
       expect(page).to have_text 'This item is in processing or does not exist. If you believe you have reached this page in error, please send Feedback.'
 
-      expect(page).to have_no_css('form.feedback-form', visible: :visible)
+      expect(page).to have_no_css('dialog#feedback-dialog', visible: :visible)
 
       within '#main-container' do
         click_on 'Feedback'
       end
 
-      expect(page).to have_css('form.feedback-form', visible: :visible)
+      within 'dialog#feedback-dialog' do
+        expect(page).to have_css('h1', text: 'Contact us')
+        expect(page).to have_link 'Open form in new tab', href: '/feedback'
+        expect(page).to have_css('form.feedback-form')
+        fill_in 'Message', with: 'Draft message'
+        click_on 'Close'
+      end
+
+      expect(page).to have_no_css('dialog#feedback-dialog', visible: :visible)
+
+      # Content entered in the form is kept when the dialog is reopened
+      within '#main-container' do
+        click_on 'Feedback'
+      end
+      expect(page).to have_field 'Message', with: 'Draft message'
     end
   end
 
