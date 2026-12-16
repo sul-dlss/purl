@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
+# Renders a success flash as a toast and other flash messages as alerts
 class FlashMessageComponent < ViewComponent::Base
-  TYPES = %i[success notice error alert].freeze
+  ALERT_CLASSES = { notice: 'alert-info', error: 'alert-danger', alert: 'alert-warning' }.freeze
 
   def initialize(flash:)
     @flash = flash
@@ -12,19 +13,13 @@ class FlashMessageComponent < ViewComponent::Base
     !@flash.empty?
   end
 
-  def each_type
-    TYPES.each do |level|
-      yield @flash[level], bs_class(level) if @flash[level]
-    end
+  def success
+    @flash[:success]
   end
 
-  def bs_class(level)
-    case level
-    when :success then 'alert-success'
-    when :notice  then 'alert-info'
-    when :alert   then 'alert-warning'
-    when :error   then 'alert-danger'
-    else "alert-#{level}"
+  def each_alert
+    ALERT_CLASSES.each do |level, alert_class|
+      yield @flash[level], alert_class if @flash[level]
     end
   end
 end

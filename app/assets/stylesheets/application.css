@@ -112,3 +112,45 @@ ol.table-of-contents {
   list-style-type: none;
   padding-left: 0;
 }
+
+.feedback-dialog {
+  /* Variables used by Bootstrap's .modal-body and .modal-footer */
+  --bs-modal-padding: 1.75rem;
+  --bs-modal-footer-gap: 0.5rem;
+  --bs-modal-footer-border-width: var(--bs-border-width);
+  --bs-modal-footer-border-color: var(--bs-border-color);
+
+  width: min(800px, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: var(--bs-box-shadow-lg);
+}
+
+.feedback-form {
+  label {
+    font-weight: bold;
+  }
+
+  .col-form-label.required::after {
+    content: "* Required";
+    color: var(--stanford-cardinal);
+    margin-left: 5px;
+    font-weight: normal;
+    font-size: 0.9rem;
+  }
+}
+
+.feedback-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.feedback-dialog::backdrop {
+  background-color: rgb(0 0 0 / 50%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.feedback-dialog-header {
+  padding: 1.75rem 1.75rem 0;
+}

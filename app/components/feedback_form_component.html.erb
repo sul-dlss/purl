@@ -1,0 +1,32 @@
+<%= form_tag feedback_form_path, method: :post, class: 'feedback-form', data: { turbo: false, controller: 'feedback recaptcha', feedback_target: 'form', action: 'submit->recaptcha#refresh' } do %>
+  <div class="<%= 'modal-body' if modal? %>">
+    <div role="alert" class="alert alert-info d-flex shadow-sm align-items-center">
+      <div class="bi bi-info-circle-fill fs-3 me-3 align-self-center d-flex justify-content-center"></div>
+      <div class="text-body">
+        Reporting from <span class="reporting-from-field"><%= reporting_from %></span>
+      </div>
+    </div>
+    <%= hidden_field_tag :url, reporting_from %>
+    <%= hidden_field_tag :user_agent %>
+    <%= hidden_field_tag :viewport %>
+    <div class="mb-3">
+      <%= label_tag :name, 'Name', class: 'col-form-label' %>
+      <%= text_field_tag :name, '', class: 'form-control', autocomplete: 'name' %>
+    </div>
+    <div class="mb-3">
+      <%= label_tag :to, 'Email', class: 'col-form-label required' %>
+      <%= email_field_tag :to, '', class: 'form-control', autocomplete: 'email', required: true %>
+    </div>
+    <div class="mb-3">
+      <%= label_tag :message, 'Message', class: 'col-form-label required' %>
+      <%= text_area_tag :message, '', rows: 5, class: 'form-control', required: true %>
+    </div>
+    <%= render RecaptchaComponent.new(action: 'feedback') %>
+  </div>
+  <div class="<%= modal? ? 'modal-footer' : 'd-flex justify-content-end mt-3' %>">
+    <% if modal? %>
+      <button type="button" class="btn btn-outline-primary" commandfor="feedback-dialog" command="close">Close</button>
+    <% end %>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+<% end %>
