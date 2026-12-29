@@ -44,11 +44,19 @@ class IiifResourceSet
     files.find { it.mimetype.start_with?('application/pdf') }
   end
 
+  # A media object's PDFs can be in generic file sets as well as documents.
+  def media_pdf_file
+    return unless object_type == 'https://cocina.sul.stanford.edu/models/media'
+    return if media? || image?
+
+    files.find { it.mimetype == 'application/pdf' }
+  end
+
   def primary
     return if files.blank? || geo?
     return files.first if files.length == 1
 
-    media_file || image_file || pdf_file || files.first
+    media_file || media_pdf_file || image_file || pdf_file || files.first
   end
 
   def other_resources
@@ -64,7 +72,7 @@ class IiifResourceSet
   end
 
   def media_thumbnail
-    return unless media_file
+    return unless media_file || media_pdf_file
 
     @media_thumbnail ||= thumbnail_file
   end
