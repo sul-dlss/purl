@@ -483,8 +483,40 @@ RSpec.describe Iiif3PresentationManifest do
     end
 
     context 'with a media object' do
+      context 'with a PDF between a video and an image' do
+        let(:druid) { 'bc798xr9549' }
+
+        it 'keeps the PDF in fileset order and uses the fileset label' do
+          expect(json['items'].map { it.dig('label', 'en', 0) }).to eq ['Full video', 'Transcript', 'Portrait']
+          pdf = json['items'].second
+          expect(pdf.dig('items', 0, 'items', 0)).to include(
+            'motivation' => 'painting',
+            'body' => hash_including('type' => 'Text', 'format' => 'application/pdf')
+          )
+          expect(pdf).not_to have_key('placeholderCanvas')
+          expect(json['rendering']).to be_blank
+        end
+
+        it 'uses the PDF as the painting and its own cover as the placeholder' do
+          fileset = manifest.file_sets.second
+          cover = manifest.file_sets.last.image_file.json.merge('filename' => 'cover.jp2', 'use' => 'thumbnail')
+          fileset.files.unshift(StructuralMetadata::File.new(druid:, fileset: fileset.file_set, json: cover))
+
+          pdf = json['items'].second
+          expect(pdf.dig('items', 0, 'items', 0, 'body', 'format')).to eq 'application/pdf'
+          expect(pdf.dig('placeholderCanvas', 'id')).to end_with '/canvas/cover.jp2'
+          expect(pdf['rendering']).to be_blank
+          expect(json.dig('items', 0, 'placeholderCanvas', 'id')).to end_with '/canvas/bc798xr9549_30C_Kalsang_Yulgial_thumb.jp2'
+        end
+      end
+
       context 'with location restrictions' do
         let(:druid) { 'yy816tv6021' }
+
+        it 'does not reuse the object thumbnail for audio filesets without images' do
+          expect(json['thumbnail']).to be_present
+          expect(json['items'].first(2).pluck('accompanyingCanvas')).to eq [nil, nil]
+        end
 
         it 'generates a IIIF v3 manifest that includes location authentication information' do
           external_interaction_service = json['items'].first['items'].first['items'].first['body']['service'].first['service'].first
@@ -507,6 +539,8 @@ RSpec.describe Iiif3PresentationManifest do
             'type' => 'Image',
             'service' => include(hash_including('type' => 'ImageService2'))
           )
+          placeholder = canvas.fetch('placeholderCanvas')
+          expect(placeholder.dig('items', 0, 'items', 0, 'target')).to eq placeholder['id']
           expect(canvas.dig('annotations', 0, 'items', 0)).to include(
             'motivation' => 'supplementing',
             'body' => hash_including(

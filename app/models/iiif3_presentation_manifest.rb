@@ -99,9 +99,8 @@ class Iiif3PresentationManifest < IiifPresentationManifest
       # model-viewer only supports glTF/GLB 3D models (in cocina type == 3d)
       next if three_d? && fs.type != 'https://cocina.sul.stanford.edu/models/resources/3d'
 
-      # For media items, we don't want to add non-image/non-media items to items
-      # they belong in rendering
-      if media? && !fs.media? && !fs.image?
+      # Keep downloads such as plain-text transcripts out of the viewer's content list.
+      if media? && !fs.media? && !fs.image? && !fs.media_pdf_file
         manifest.rendering += image_rendering_for_fileset(fs)
       else
         canvas = canvas_for_fileset(fs)
@@ -171,9 +170,11 @@ class Iiif3PresentationManifest < IiifPresentationManifest
     canv.items << annotation_page_for_file(file)
 
     if fileset.files.any?
-      thumbnail_canvas = thumbnail_canvas_for_file_group(fileset)
-      canvas_type = fileset.audio? ? 'accompanyingCanvas' : 'placeholderCanvas'
-      canv[canvas_type] = thumbnail_canvas
+      thumbnail_file = fileset.media_thumbnail
+      if thumbnail_file
+        canvas_type = fileset.audio? ? 'accompanyingCanvas' : 'placeholderCanvas'
+        canv[canvas_type] = thumbnail_canvas_for(thumbnail_file)
+      end
 
       if annotation_files(fileset).present?
         canv['annotations'] =
@@ -188,19 +189,13 @@ class Iiif3PresentationManifest < IiifPresentationManifest
     canv
   end
 
-  def thumbnail_canvas_for_file_group(fileset)
-    return unless fileset.media_file && thumbnail_image
-
+  def thumbnail_canvas_for(image)
     thumbnail_canvas = IIIF::V3::Presentation::Canvas.new
-    thumbnail_canvas['id'] = canvas_url(resource_id: thumbnail_image.filename)
-    thumbnail_canvas.label = { 'en' => [thumbnail_image.label.presence || thumbnail_image.filename] }
-
-    if thumbnail_image.image_file?
-      thumbnail_canvas.height = thumbnail_image.height
-      thumbnail_canvas.width = thumbnail_image.width
-    end
-
-    thumbnail_canvas.items << annotation_page_for_file(thumbnail_image)
+    thumbnail_canvas['id'] = canvas_url(resource_id: image.filename)
+    thumbnail_canvas.label = { 'en' => [image.label.presence || image.filename] }
+    thumbnail_canvas.height = image.height
+    thumbnail_canvas.width = image.width
+    thumbnail_canvas.items << annotation_page_for_file(image, resource_id: image.filename)
     thumbnail_canvas
   end
 
@@ -233,17 +228,17 @@ class Iiif3PresentationManifest < IiifPresentationManifest
     end
   end
 
-  def annotation_page_for_file(file)
+  def annotation_page_for_file(file, resource_id: file.fileset_id)
     anno_page = IIIF::V3::Presentation::AnnotationPage.new
-    anno_page['id'] = annotation_page_url(resource_id: file.fileset_id)
-    anno_page.items << annotation_for_file(file)
+    anno_page['id'] = annotation_page_url(resource_id:)
+    anno_page.items << annotation_for_file(file, resource_id:)
     anno_page
   end
 
-  def annotation_for_file(file)
+  def annotation_for_file(file, resource_id: file.fileset_id)
     anno = IIIF::V3::Presentation::Annotation.new
-    anno['id'] = annotation_url(resource_id: file.fileset_id)
-    anno['target'] = canvas_url(resource_id: file.fileset_id)
+    anno['id'] = annotation_url(resource_id:)
+    anno['target'] = canvas_url(resource_id:)
 
     anno.body = if file.image_file?
                   image_resource(file)
